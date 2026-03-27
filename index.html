@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Moneda Pro</title>
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .box {
+      background: #ffffff;
+      color: #333;
+      padding: 25px;
+      width: 90%;
+      max-width: 380px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 12px;
+      width: 95%;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      color: white;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .volver {
+      margin-top: 15px;
+      background: #e5e7eb;
+      color: #333;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>💱 Conversor de Moneda</h2>
+  <p>Convertí entre distintas monedas fácilmente</p>
+
+  <input type="number" id="cantidad" placeholder="Cantidad">
+
+  <select id="de">
+    <option value="USD">Dólar (USD)</option>
+    <option value="ARS">Peso Argentino (ARS)</option>
+    <option value="EUR">Euro (EUR)</option>
+  </select>
+
+  <select id="a">
+    <option value="ARS">Peso Argentino (ARS)</option>
+    <option value="USD">Dólar (USD)</option>
+    <option value="EUR">Euro (EUR)</option>
+  </select>
+
+  <button onclick="convertir()">Convertir</button>
+
+  <div id="resultado"></div>
+
+  <a href="index.html">
+    <button class="volver">⬅ Volver</button>
+  </a>
+</div>
+
+<script>
+function convertir() {
+  let cantidad = Number(document.getElementById("cantidad").value);
+  let de = document.getElementById("de").value;
+  let a = document.getElementById("a").value;
+
+  // Tasas simples (puedes cambiarlas)
+  let tasas = {
+    USD: 1,
+    ARS: 1000,
+    EUR: 0.9
+  };
+
+  let enUSD = cantidad / tasas[de];
+  let resultado = enUSD * tasas[a];
+
+  document.getElementById("resultado").innerText =
+    cantidad + " " + de + " = " + resultado.toFixed(2) + " " + a;
+}
+</script>
+
+</body>
+</html>
